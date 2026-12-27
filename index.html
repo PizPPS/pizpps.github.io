@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pizdec Store</title>
+  <title>Pizdec Apps</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body { height: 100%; }
@@ -38,20 +38,56 @@
       height: 46px;
       display: flex;
       align-items: center;
+      justify-content: space-between;
     }
 
     .logo {
       font-size: 16px;
       font-weight: 700;
       letter-spacing: 0.01em;
-      color: #3a3a3a;
       text-shadow: 0 1px 0 rgba(255,255,255,0.95);
     }
 
-    .logo span {
-      font-weight: 400;
-      color: #7a7a7a;
-      margin-left: 6px;
+    .logo .pizdec {
+      color: #111;
+    }
+
+    .logo .apps {
+      color: #7a3ff2;
+    }
+
+    .lang-switch {
+      display: flex;
+      gap: 4px;
+    }
+
+    .lang-switch button {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 5px;
+      border: 1px solid #9a9a9a;
+      color: #333;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.9);
+      background: linear-gradient(180deg, #ffffff 0%, #e3e3e3 50%, #cfcfcf 100%);
+      box-shadow:
+        0 1px 0 rgba(255,255,255,0.85) inset,
+        0 -1px 0 rgba(0,0,0,0.1) inset,
+        0 1px 2px rgba(0,0,0,0.2);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .lang-switch button.active {
+      border: 1px solid #1a4f96;
+      color: #fff;
+      text-shadow: 0 -1px 0 rgba(0,0,0,0.45);
+      background: linear-gradient(180deg, #7cc0f8 0%, #3b8de0 48%, #1d63b8 52%, #1a55a0 100%);
+      box-shadow:
+        0 1px 0 rgba(255,255,255,0.55) inset,
+        0 -1px 0 rgba(0,0,0,0.25) inset,
+        0 1px 2px rgba(0,0,0,0.3);
     }
 
     main {
@@ -184,7 +220,8 @@
       padding-bottom: 10px;
     }
 
-    .btn:focus-visible, .btn-gray:focus-visible {
+    .btn:focus-visible, .btn-gray:focus-visible,
+    .lang-switch button:focus-visible {
       outline: 2px solid #2a7ad8;
       outline-offset: 2px;
     }
@@ -197,7 +234,6 @@
       position: relative;
     }
 
-    /* Список соцсетей */
     .social-list {
       list-style: none;
       margin: 0 0 20px;
@@ -263,7 +299,13 @@
 </head>
 <body>
   <header>
-    <div class="logo">Pizdec Store<span>— магазин</span></div>
+    <div class="logo">
+      <span class="pizdec">Pizdec</span> <span class="apps" data-i18n="logo_apps">Apps</span>
+    </div>
+    <div class="lang-switch">
+      <button data-lang="ru" class="active">RU</button>
+      <button data-lang="en">EN</button>
+    </div>
   </header>
 
   <main>
@@ -271,23 +313,23 @@
 
       <!-- Экран 1 -->
       <div class="screen active" id="screen-1">
-        <p>Пока тут пусто.</p>
-        <button class="btn" id="to-frozen">Подробнее</button>
+        <p data-i18n="empty">Пока тут пусто.</p>
+        <button class="btn" id="to-frozen" data-i18n="more">Подробнее</button>
       </div>
 
       <!-- Экран 2 -->
       <div class="screen" id="screen-2">
-        <h1>Проект заморожен</h1>
-        <p>К сожалению, проект будет заморожен временно. У меня нет сейчас бесплатного времени, так как я живу в Украине.</p>
+        <h1 data-i18n="frozen_title">Проект заморожен</h1>
+        <p data-i18n="frozen_text">К сожалению, проект будет заморожен временно. У меня нет сейчас бесплатного времени, так как я живу в Украине.</p>
         <div class="btn-row">
-          <button class="btn-gray" id="back">Назад</button>
-          <button class="btn" id="to-social">Соцсети</button>
+          <button class="btn-gray" id="back" data-i18n="back">Назад</button>
+          <button class="btn" id="to-social" data-i18n="social">Соцсети</button>
         </div>
       </div>
 
       <!-- Экран 3 -->
       <div class="screen" id="screen-3">
-        <h1>Соцсети</h1>
+        <h1 data-i18n="social_title">Соцсети</h1>
         <ul class="social-list">
           <li>
             <a href="https://github.com/pizpps" target="_blank" rel="noopener">
@@ -305,14 +347,14 @@
             </a>
           </li>
         </ul>
-        <button class="btn-gray" id="back-to-frozen">Назад</button>
+        <button class="btn-gray" id="back-to-frozen" data-i18n="back">Назад</button>
       </div>
 
     </div>
   </main>
 
   <footer>
-    © <span id="year"></span> Pizdec Store
+    © <span id="year"></span> PizPPS. <span data-i18n="footer">Все права защищены.</span>
   </footer>
 
   <script>
@@ -331,6 +373,46 @@
     document.getElementById('back').addEventListener('click', () => show(screen1));
     document.getElementById('to-social').addEventListener('click', () => show(screen3));
     document.getElementById('back-to-frozen').addEventListener('click', () => show(screen2));
+
+    /* ===== Переводы ===== */
+    let translations = {};
+
+    function applyLang(lang) {
+      const dict = translations[lang];
+      if (!dict) return;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) {
+          el.textContent = dict[key];
+        }
+      });
+
+      document.querySelectorAll('.lang-switch button').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+      });
+
+      document.documentElement.lang = lang;
+      localStorage.setItem('pizdec_lang', lang);
+    }
+
+    fetch('language.json')
+      .then(r => r.json())
+      .then(data => {
+        translations = data;
+        const saved = localStorage.getItem('pizdec_lang');
+        const initial = saved && data[saved] ? saved : 'ru';
+        applyLang(initial);
+      })
+      .catch(() => {
+        console.warn('Не удалось загрузить language.json');
+      });
+
+    document.querySelectorAll('.lang-switch button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyLang(btn.getAttribute('data-lang'));
+      });
+    });
   </script>
 </body>
 </html>
