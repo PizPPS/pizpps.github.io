@@ -1,0 +1,134 @@
+{
+  "ru": {
+    "logo_apps": "Apps",
+    "empty": "Пока тут пусто.",
+    "more": "Подробнее",
+    "frozen_title": "Проект заморожен",
+    "frozen_text": "К сожалению, проект будет заморожен временно. У меня нет сейчас бесплатного времени, так как я живу в Украине.",
+    "back": "Назад",
+    "social": "Соцсети",
+    "social_title": "Соцсети",
+    "footer": "Все права защищены."
+  },
+  "en": {
+    "logo_apps": "Apps",
+    "empty": "Nothing here yet.",
+    "more": "More",
+    "frozen_title": "Project frozen",
+    "frozen_text": "Unfortunately, the project will be frozen temporarily. I don't have free time right now, as I live in Ukraine.",
+    "back": "Back",
+    "social": "Socials",
+    "social_title": "Socials",
+    "footer": "All rights reserved."
+  },
+  "de": {
+    "logo_apps": "Apps",
+    "empty": "Hier ist noch nichts.",
+    "more": "Mehr",
+    "frozen_title": "Projekt eingefroren",
+    "frozen_text": "Leider wird das Projekt vorübergehend eingefroren. Ich habe gerade keine freie Zeit, da ich in der Ukraine lebe.",
+    "back": "Zurück",
+    "social": "Soziale Netzwerke",
+    "social_title": "Soziale Netzwerke",
+    "footer": "Alle Rechte vorbehalten."
+  },
+  "es": {
+    "logo_apps": "Apps",
+    "empty": "Aquí todavía no hay nada.",
+    "more": "Más",
+    "frozen_title": "Proyecto congelado",
+    "frozen_text": "Lamentablemente, el proyecto se congelará temporalmente. No tengo tiempo libre ahora, ya que vivo en Ucrania.",
+    "back": "Atrás",
+    "social": "Redes sociales",
+    "social_title": "Redes sociales",
+    "footer": "Todos los derechos reservados."
+  },
+  "fr": {
+    "logo_apps": "Apps",
+    "empty": "Rien ici pour l'instant.",
+    "more": "Plus",
+    "frozen_title": "Projet gelé",
+    "frozen_text": "Malheureusement, le projet sera gelé temporairement. Je n'ai pas de temps libre en ce moment, car je vis en Ukraine.",
+    "back": "Retour",
+    "social": "Réseaux sociaux",
+    "social_title": "Réseaux sociaux",
+    "footer": "Tous droits réservés."
+  },
+  "it": {
+    "logo_apps": "Apps",
+    "empty": "Qui non c'è ancora nulla.",
+    "more": "Di più",
+    "frozen_title": "Progetto congelato",
+    "frozen_text": "Purtroppo il progetto verrà congelato temporaneamente. Non ho tempo libero in questo momento, dato che vivo in Ucraina.",
+    "back": "Indietro",
+    "social": "Social",
+    "social_title": "Social",
+    "footer": "Tutti i diritti riservati."
+  },
+  "pt": {
+    "logo_apps": "Apps",
+    "empty": "Ainda não há nada aqui.",
+    "more": "Mais",
+    "frozen_title": "Projeto congelado",
+    "frozen_text": "Infelizmente, o projeto será congelado temporariamente. Não tenho tempo livre agora, pois moro na Ucrânia.",
+    "back": "Voltar",
+    "social": "Redes sociais",
+    "social_title": "Redes sociais",
+    "footer": "Todos os direitos reservados."
+  },
+  "zh": {
+    "logo_apps": "Apps",
+    "empty": "这里暂时还是空的。",
+    "more": "更多",
+    "frozen_title": "项目已冻结",
+    "frozen_text": "很遗憾，项目将暂时冻结。我现在没有空闲时间，因为我住在乌克兰。",
+    "back": "返回",
+    "social": "社交网络",
+    "social_title": "社交网络",
+    "footer": "版权所有。"
+  },
+  "ja": {
+    "logo_apps": "Apps",
+    "empty": "ここはまだ空です。",
+    "more": "詳細",
+    "frozen_title": "プロジェクトは凍結されました",
+    "frozen_text": "残念ながら、プロジェクトは一時的に凍結されます。ウクライナに住んでいるため、今は自由な時間がありません。",
+    "back": "戻る",
+    "social": "ソーシャル",
+    "social_title": "ソーシャル",
+    "footer": "無断転載を禁じます。"
+  },
+  "ko": {
+    "logo_apps": "Apps",
+    "empty": "아직 여기는 비어 있습니다.",
+    "more": "자세히",
+    "frozen_title": "프로젝트 동결",
+    "frozen_text": "안타깝게도 프로젝트가 일시적으로 동결됩니다. 우크라이나에 살고 있어서 지금은 여유 시간이 없습니다.",
+    "back": "뒤로",
+    "social": "소셜",
+    "social_title": "소셜",
+    "footer": "모든 권리 보유."
+  },
+  "kp": {
+    "logo_apps": "Apps",
+    "empty": "여기는 아직 비어 있습니다.",
+    "more": "더 보기",
+    "frozen_title": "프로젝트 동결",
+    "frozen_text": "유감스럽게도 프로젝트는 일시적으로 동결됩니다. 우크라이나에 살고 있어 지금은 자유 시간이 없습니다.",
+    "back": "돌아가기",
+    "social": "소셜 네트워크",
+    "social_title": "소셜 네트워크",
+    "footer": "모든 권리 보유."
+  },
+  "uk": {
+    "logo_apps": "Apps",
+    "empty": "Тут поки що порожньо.",
+    "more": "Детальніше",
+    "frozen_title": "Проєкт заморожено",
+    "frozen_text": "На жаль, проєкт буде заморожено тимчасово. У мене зараз немає вільного часу, оскільки я живу в Україні.",
+    "back": "Назад",
+    "social": "Соцмережі",
+    "social_title": "Соцмережі",
+    "footer": "Усі права захищені."
+  }
+}
