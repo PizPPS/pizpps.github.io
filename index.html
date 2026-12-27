@@ -8,6 +8,43 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body { height: 100%; }
 
+    /* ===== Курсоры Mac OS X Mountain Lion ===== */
+    body {
+      cursor: url("cursors/Arrow.cur") 4 4, auto;
+    }
+
+    a, button, .btn, .btn-gray, .lang-switch button,
+    .social-list a {
+      cursor: url("cursors/Link%20Select.cur") 8 4, pointer;
+    }
+
+    p, h1, span, li, footer {
+      cursor: url("cursors/Text.cur") 8 8, text;
+    }
+
+    .disabled, [disabled] {
+      cursor: url("cursors/Unavailable.cur") 8 8, not-allowed;
+    }
+
+    .loading {
+      cursor: url("cursors/Busy.gif") 8 8, progress;
+    }
+
+    .starting {
+      cursor: url("cursors/Starting.gif") 8 8, wait;
+    }
+
+    .help { cursor: url("cursors/Help%20Select.cur") 8 8, help; }
+    .move { cursor: url("cursors/Move.cur") 8 8, move; }
+    .ns-resize { cursor: url("cursors/Vertical.cur") 8 8, ns-resize; }
+    .ew-resize { cursor: url("cursors/Horizontal.cur") 8 8, ew-resize; }
+    .nwse-resize { cursor: url("cursors/Diagonal%20Resize%201.cur") 8 8, nwse-resize; }
+    .nesw-resize { cursor: url("cursors/Diagonal%20Resize%202.cur") 8 8, nesw-resize; }
+    .crosshair { cursor: url("cursors/Precision%20Select.cur") 8 8, crosshair; }
+    .handwriting { cursor: url("cursors/Handwriting.cur") 8 8, text; }
+    .alternate { cursor: url("cursors/Alternate%20Select.cur") 8 8, default; }
+
+    /* ===== Фон «лён» iOS 6 ===== */
     body {
       font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
       font-size: 15px;
@@ -39,6 +76,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
     }
 
     .logo {
@@ -46,48 +84,73 @@
       font-weight: 700;
       letter-spacing: 0.01em;
       text-shadow: 0 1px 0 rgba(255,255,255,0.95);
+      white-space: nowrap;
     }
 
-    .logo .pizdec {
-      color: #111;
-    }
+    .logo .pizdec { color: #111; }
+    .logo .apps { color: #7a3ff2; }
 
-    .logo .apps {
-      color: #7a3ff2;
-    }
-
+    /* ===== Сегментированный переключатель языков (iOS 6) ===== */
     .lang-switch {
-      display: flex;
-      gap: 4px;
+      display: inline-flex;
+      flex-wrap: wrap;
+      border: 1px solid #8e8e8e;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow:
+        0 1px 0 rgba(255,255,255,0.9) inset,
+        0 1px 2px rgba(0,0,0,0.2);
+      background: linear-gradient(180deg, #ffffff 0%, #e3e3e3 50%, #cfcfcf 100%);
+      max-width: 100%;
     }
 
     .lang-switch button {
       font-family: inherit;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 5px;
-      border: 1px solid #9a9a9a;
+      letter-spacing: 0.02em;
+      padding: 6px 8px;
+      border: none;
+      border-right: 1px solid #b0b0b0;
       color: #333;
       text-shadow: 0 1px 0 rgba(255,255,255,0.9);
-      background: linear-gradient(180deg, #ffffff 0%, #e3e3e3 50%, #cfcfcf 100%);
-      box-shadow:
-        0 1px 0 rgba(255,255,255,0.85) inset,
-        0 -1px 0 rgba(0,0,0,0.1) inset,
-        0 1px 2px rgba(0,0,0,0.2);
-      cursor: pointer;
+      background: transparent;
       position: relative;
+      min-width: 30px;
+    }
+
+    .lang-switch button:last-child { border-right: none; }
+
+    .lang-switch button:hover {
+      background: linear-gradient(180deg, #ffffff 0%, #f0f0f0 50%, #dcdcdc 100%);
+    }
+
+    .lang-switch button:active {
+      background: linear-gradient(180deg, #c6c6c6 0%, #d4d4d4 50%, #ececec 100%);
     }
 
     .lang-switch button.active {
-      border: 1px solid #1a4f96;
       color: #fff;
       text-shadow: 0 -1px 0 rgba(0,0,0,0.45);
       background: linear-gradient(180deg, #7cc0f8 0%, #3b8de0 48%, #1d63b8 52%, #1a55a0 100%);
       box-shadow:
         0 1px 0 rgba(255,255,255,0.55) inset,
-        0 -1px 0 rgba(0,0,0,0.25) inset,
-        0 1px 2px rgba(0,0,0,0.3);
+        0 -1px 0 rgba(0,0,0,0.25) inset;
+    }
+
+    .lang-switch button.active::before {
+      content: "";
+      position: absolute;
+      top: 1px; left: 1px; right: 1px;
+      height: 46%;
+      border-radius: 4px 4px 0 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0.05) 100%);
+      pointer-events: none;
+    }
+
+    .lang-switch button:focus-visible {
+      outline: 2px solid #2a7ad8;
+      outline-offset: -2px;
     }
 
     main {
@@ -148,7 +211,6 @@
       line-height: 1;
       padding: 11px 24px;
       border-radius: 7px;
-      cursor: pointer;
       position: relative;
       text-decoration: none;
       transition: background 0.12s ease, box-shadow 0.12s ease;
@@ -220,8 +282,7 @@
       padding-bottom: 10px;
     }
 
-    .btn:focus-visible, .btn-gray:focus-visible,
-    .lang-switch button:focus-visible {
+    .btn:focus-visible, .btn-gray:focus-visible {
       outline: 2px solid #2a7ad8;
       outline-offset: 2px;
     }
@@ -302,20 +363,7 @@
     <div class="logo">
       <span class="pizdec">Pizdec</span> <span class="apps" data-i18n="logo_apps">Apps</span>
     </div>
-<div class="lang-switch">
-  <button data-lang="ru" class="active">RU</button>
-  <button data-lang="en">EN</button>
-  <button data-lang="de">DE</button>
-  <button data-lang="es">ES</button>
-  <button data-lang="fr">FR</button>
-  <button data-lang="it">IT</button>
-  <button data-lang="pt">PT</button>
-  <button data-lang="zh">ZH</button>
-  <button data-lang="ja">JA</button>
-  <button data-lang="ko">KO</button>
-  <button data-lang="kp">KP</button>
-  <button data-lang="uk">UK</button>
-</div>
+    <div class="lang-switch" id="lang-switch"></div>
   </header>
 
   <main>
@@ -384,7 +432,6 @@
     document.getElementById('to-social').addEventListener('click', () => show(screen3));
     document.getElementById('back-to-frozen').addEventListener('click', () => show(screen2));
 
-    /* ===== Переводы ===== */
     let translations = {};
 
     function applyLang(lang) {
@@ -406,23 +453,37 @@
       localStorage.setItem('pizdec_lang', lang);
     }
 
+    const langSwitch = document.getElementById('lang-switch');
+    const langLabels = {
+      ru: 'RU', en: 'EN', de: 'DE', es: 'ES', fr: 'FR', it: 'IT',
+      pt: 'PT', zh: 'ZH', ja: 'JA', ko: 'KO', kp: 'KP', uk: 'UK'
+    };
+
+    document.body.classList.add('loading');
+
     fetch('language.json')
       .then(r => r.json())
       .then(data => {
         translations = data;
+
+        Object.keys(data).forEach(code => {
+          const btn = document.createElement('button');
+          btn.setAttribute('data-lang', code);
+          btn.textContent = langLabels[code] || code.toUpperCase();
+          btn.addEventListener('click', () => applyLang(code));
+          langSwitch.appendChild(btn);
+        });
+
         const saved = localStorage.getItem('pizdec_lang');
         const initial = saved && data[saved] ? saved : 'ru';
         applyLang(initial);
+
+        document.body.classList.remove('loading');
       })
       .catch(() => {
+        document.body.classList.remove('loading');
         console.warn('Не удалось загрузить language.json');
       });
-
-    document.querySelectorAll('.lang-switch button').forEach(btn => {
-      btn.addEventListener('click', () => {
-        applyLang(btn.getAttribute('data-lang'));
-      });
-    });
   </script>
 </body>
 </html>
