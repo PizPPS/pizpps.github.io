@@ -14,7 +14,7 @@
     }
 
     a, button, .btn, .btn-gray, .lang-switch button,
-    .social-list a, .logo {
+    .social-list a, .logo, .win-btn {
       cursor: url("cursors/Link%20Select.cur") 8 4, pointer;
     }
 
@@ -70,6 +70,7 @@
 
     header, main, footer { position: relative; z-index: 2; }
 
+    /* ===== Меню-бар Mac ===== */
     header {
       background: linear-gradient(180deg, #fbfbfb 0%, #e5e5e5 50%, #d2d2d2 100%);
       border-bottom: 1px solid #a9a9a9;
@@ -168,20 +169,22 @@
       padding: 40px 20px;
     }
 
+    /* ===== Окно в стиле OS X Mountain Lion ===== */
     .panel {
       width: 100%;
       max-width: 460px;
       background: linear-gradient(180deg, #fbfbfb 0%, #f0f0f0 100%);
-      border: 1px solid #b5b5b5;
-      border-radius: 7px;
+      border: 1px solid #9a9a9a;
+      border-radius: 10px;
       box-shadow:
         0 1px 0 rgba(255,255,255,0.95) inset,
         0 0 0 1px rgba(255,255,255,0.5) inset,
-        0 3px 8px rgba(0,0,0,0.18);
-      padding: 28px 24px 22px;
+        0 8px 24px rgba(0,0,0,0.28);
+      padding: 0 24px 26px;
       text-align: center;
       position: relative;
       animation: panel-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+      overflow: hidden;
     }
 
     @keyframes panel-in {
@@ -189,14 +192,73 @@
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .panel::before {
-      content: "";
+    /* Заголовок окна с тремя кнопками */
+    .win-titlebar {
+      height: 36px;
+      margin: 0 -24px 22px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(180deg, #f4f4f4 0%, #d6d6d6 100%);
+      border-bottom: 1px solid #a6a6a6;
+      box-shadow: 0 1px 0 rgba(255,255,255,0.7) inset;
+      position: relative;
+    }
+
+    .win-btns {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .win-btn {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.35);
+      box-shadow:
+        0 1px 0 rgba(255,255,255,0.6) inset,
+        0 1px 2px rgba(0,0,0,0.25);
+      position: relative;
+      padding: 0;
+      font-size: 0;
+    }
+
+    .win-btn.close {
+      background: linear-gradient(180deg, #ff8a7a 0%, #e5392a 100%);
+    }
+    .win-btn.min {
+      background: linear-gradient(180deg, #ffe07a 0%, #e0a800 100%);
+    }
+    .win-btn.max {
+      background: linear-gradient(180deg, #9be27a 0%, #3ba600 100%);
+    }
+
+    .win-btn:hover::after {
+      content: "×";
       position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 40%;
-      border-radius: 6px 6px 0 0;
-      background: linear-gradient(180deg, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0) 100%);
-      pointer-events: none;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: rgba(0,0,0,0.55);
+      line-height: 1;
+    }
+
+    .win-btn.min:hover::after { content: "−"; }
+    .win-btn.max:hover::after { content: "+"; }
+
+    .win-title {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 13px;
+      font-weight: 600;
+      color: #4a4a4a;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.9);
+      white-space: nowrap;
     }
 
     .panel p {
@@ -204,6 +266,14 @@
       color: #444;
       text-shadow: 0 1px 0 rgba(255,255,255,0.9);
       margin-bottom: 20px;
+      position: relative;
+    }
+
+    .empty-text {
+      font-size: 15px;
+      color: #8e8e8e;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.9);
+      margin-bottom: 0;
       position: relative;
     }
 
@@ -555,7 +625,7 @@
       overflow-y: auto;
       background: linear-gradient(180deg, #fbfbfb 0%, #f0f0f0 100%);
       border: 1px solid #9a9a9a;
-      border-radius: 8px;
+      border-radius: 10px;
       box-shadow:
         0 1px 0 rgba(255,255,255,0.95) inset,
         0 6px 20px rgba(0,0,0,0.4);
@@ -672,7 +742,7 @@
       max-width: 340px;
       background: linear-gradient(180deg, #fbfbfb 0%, #f0f0f0 100%);
       border: 1px solid #9a9a9a;
-      border-radius: 8px;
+      border-radius: 10px;
       box-shadow:
         0 1px 0 rgba(255,255,255,0.95) inset,
         0 6px 20px rgba(0,0,0,0.4);
@@ -712,6 +782,50 @@
       min-height: 16px;
     }
 
+    /* ===== Режим сна: чёрный экран + DVD ===== */
+    #sleep-screen {
+      position: fixed;
+      inset: 0;
+      background: #000;
+      display: none;
+      z-index: 20000;
+      overflow: hidden;
+    }
+
+    #sleep-screen.show { display: block; }
+
+    #dvd {
+      position: absolute;
+      width: 110px;
+      height: 64px;
+      background: linear-gradient(135deg, #ffffff 0%, #cfcfcf 45%, #9a9a9a 100%);
+      border-radius: 8px;
+      box-shadow:
+        0 1px 0 rgba(255,255,255,0.9) inset,
+        0 6px 18px rgba(255,255,255,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #333;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.8);
+      letter-spacing: 0.02em;
+      user-select: none;
+    }
+
+    .sleep-hint {
+      position: absolute;
+      bottom: 18px;
+      left: 0; right: 0;
+      text-align: center;
+      color: rgba(255,255,255,0.35);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      user-select: none;
+    }
+
     footer {
       padding: 14px 20px;
       text-align: center;
@@ -737,12 +851,20 @@
   </header>
 
   <main>
-    <div class="panel">
+    <div class="panel" id="main-panel">
+      <!-- Заголовок окна с кнопками Mac -->
+      <div class="win-titlebar">
+        <div class="win-btns">
+          <button class="win-btn close" id="win-close" title="Закрыть"></button>
+          <button class="win-btn min" id="win-min" title="Свернуть"></button>
+          <button class="win-btn max" id="win-max" title="Развернуть"></button>
+        </div>
+        <div class="win-title">Pizdec Apps</div>
+      </div>
 
-      <!-- Экран 1 -->
+      <!-- Экран 1: пусто -->
       <div class="screen active" id="screen-1">
-        <p data-i18n="empty">Пока тут пусто.</p>
-        <button class="btn" id="to-frozen" data-i18n="more">Подробнее</button>
+        <p class="empty-text" data-i18n="empty">Пусто</p>
       </div>
 
       <!-- Экран 2 -->
@@ -902,6 +1024,12 @@
     </div>
   </div>
 
+  <!-- Режим сна -->
+  <div id="sleep-screen">
+    <div id="dvd">Pizdec Apps</div>
+    <div class="sleep-hint">Кликните, чтобы проснуться</div>
+  </div>
+
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -978,10 +1106,24 @@
       el.classList.add('active');
     }
 
-    document.getElementById('to-frozen').addEventListener('click', () => show(screen2));
     document.getElementById('back').addEventListener('click', () => show(screen1));
     document.getElementById('to-social').addEventListener('click', () => show(screen3));
     document.getElementById('back-to-frozen').addEventListener('click', () => show(screen2));
+
+    /* ===== Кнопки окна Mac ===== */
+    const mainPanel = document.getElementById('main-panel');
+
+    document.getElementById('win-close').addEventListener('click', () => {
+      mainPanel.style.display = 'none';
+    });
+
+    document.getElementById('win-min').addEventListener('click', () => {
+      mainPanel.style.display = 'none';
+    });
+
+    document.getElementById('win-max').addEventListener('click', () => {
+      mainPanel.style.display = '';
+    });
 
     /* ===== Новогодний таймер ===== */
     const YT_ID = 'U8RUe_lCbJY';
@@ -1092,13 +1234,12 @@
       iframe.src = `https://www.youtube.com/embed/${YT_ID}?autoplay=1&rel=0`;
     }
 
+    /* Один клик по Pizdec — открывает таймер */
     document.getElementById('logo-pizdec').addEventListener('click', () => {
       logoClicks += 1;
-      if (logoClicks >= 2) {
-        logoClicks = 0;
-        show(screenNy);
-        startNewYearTimer();
-      }
+      mainPanel.style.display = '';
+      show(screenNy);
+      startNewYearTimer();
     });
 
     document.getElementById('ny-back').addEventListener('click', () => {
@@ -1190,9 +1331,7 @@
     const SECRET_LEN = 9;
     const SECRET_TIMEOUT = 3000;
 
-    // testtools — SHA-512 без HMAC
     const SECRET_HASH_B64 = 'HQa4w+koJqxrFeb1Uf7m9aEW7ozaDfDwQmQv5QECKl/0mvAPyzMSBJOpXvdRlBkoTw0hLRzTUoGFNVIl47jvWA==';
-    // пароль — HMAC-SHA-512 с ключом выше
     const DEV_PASSWORD_HASH_B64 = 'KTTexlUM/zhIMMUb1HZJ4Ole7QtHVwE03C5eneDm+anRcrDiyfm8qU4uyDaMCv22vSqtTbXPhU+BLrLde6siFg==';
 
     let typedCodes = [];
@@ -1215,7 +1354,7 @@
 
         if (typedCodes.length === SECRET_LEN) {
           const seq = typedCodes.join('');
-          const hash = await sha512Base64(seq); // без HMAC
+          const hash = await sha512Base64(seq);
 
           if (hash === SECRET_HASH_B64) {
             typedCodes = [];
@@ -1235,7 +1374,7 @@
 
     document.getElementById('dev-pass-ok').addEventListener('click', async () => {
       const val = document.getElementById('dev-pass-input').value;
-      const b64 = await hmacSha512Base64(HMAC_KEY, val); // с HMAC
+      const b64 = await hmacSha512Base64(HMAC_KEY, val);
 
       if (b64 === DEV_PASSWORD_HASH_B64) {
         document.getElementById('dev-pass-overlay').classList.remove('show');
@@ -1291,6 +1430,7 @@
     });
 
     document.getElementById('dev-open-ny').addEventListener('click', () => {
+      mainPanel.style.display = '';
       show(screenNy);
       startNewYearTimer();
       document.getElementById('dev-overlay').classList.remove('show');
@@ -1306,6 +1446,7 @@
       if (isNaN(secs)) return;
 
       window.__devTargetOffset = secs;
+      mainPanel.style.display = '';
       show(screenNy);
       startTestTimer(secs);
     });
@@ -1335,6 +1476,93 @@
       tick();
       nyInterval = setInterval(tick, 1000);
     }
+
+    /* ===== Режим сна через 5 минут бездействия ===== */
+    const SLEEP_TIMEOUT = 5 * 60 * 1000;
+    let sleepTimer = null;
+    let dvdAnimId = null;
+    let sleepVisible = false;
+
+    const sleepScreen = document.getElementById('sleep-screen');
+    const dvd = document.getElementById('dvd');
+
+    function enterSleep() {
+      if (sleepVisible) return;
+      sleepVisible = true;
+      sleepScreen.classList.add('show');
+      startDvd();
+
+      // Останавливаем таймер, чтобы не крутился в фоне
+      if (nyInterval) {
+        clearInterval(nyInterval);
+        nyInterval = null;
+      }
+    }
+
+    function wakeUp() {
+      if (!sleepVisible) return;
+      sleepVisible = false;
+      sleepScreen.classList.remove('show');
+      stopDvd();
+      resetSleepTimer();
+    }
+
+    function resetSleepTimer() {
+      clearTimeout(sleepTimer);
+      if (!sleepVisible) {
+        sleepTimer = setTimeout(enterSleep, SLEEP_TIMEOUT);
+      }
+    }
+
+    /* DVD-логотип отскакивает от краёв */
+    function startDvd() {
+      stopDvd();
+
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const bw = 110;
+      const bh = 64;
+
+      let x = Math.random() * Math.max(1, w - bw);
+      let y = Math.random() * Math.max(1, h - bh);
+      let vx = (Math.random() > 0.5 ? 1 : -1) * (1.6 + Math.random() * 1.2);
+      let vy = (Math.random() > 0.5 ? 1 : -1) * (1.2 + Math.random() * 1.0);
+
+      dvd.style.left = x + 'px';
+      dvd.style.top = y + 'px';
+
+      function step() {
+        x += vx;
+        y += vy;
+
+        if (x <= 0) { x = 0; vx = Math.abs(vx); }
+        if (x >= w - bw) { x = w - bw; vx = -Math.abs(vx); }
+        if (y <= 0) { y = 0; vy = Math.abs(vy); }
+        if (y >= h - bh) { y = h - bh; vy = -Math.abs(vy); }
+
+        dvd.style.left = x + 'px';
+        dvd.style.top = y + 'px';
+
+        dvdAnimId = requestAnimationFrame(step);
+      }
+
+      dvdAnimId = requestAnimationFrame(step);
+    }
+
+    function stopDvd() {
+      if (dvdAnimId) {
+        cancelAnimationFrame(dvdAnimId);
+        dvdAnimId = null;
+      }
+    }
+
+    sleepScreen.addEventListener('click', wakeUp);
+
+    ['mousemove', 'mousedown', 'keydown', 'touchstart', 'scroll', 'wheel'].forEach(evt => {
+      document.addEventListener(evt, resetSleepTimer, { passive: true });
+    });
+
+    resetSleepTimer();
   </script>
 </body>
 </html>
