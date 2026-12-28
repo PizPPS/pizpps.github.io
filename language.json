@@ -8,7 +8,13 @@
     "back": "Назад",
     "social": "Соцсети",
     "social_title": "Соцсети",
-    "footer": "Все права защищены."
+    "footer": "Все права защищены.",
+    "ny_title": "До Нового года осталось",
+    "ny_date": "1 января, 00:00",
+    "ny_days": "дней",
+    "ny_hours": "часов",
+    "ny_mins": "минут",
+    "ny_secs": "секунд"
   },
   "en": {
     "logo_apps": "Apps",
@@ -19,7 +25,13 @@
     "back": "Back",
     "social": "Socials",
     "social_title": "Socials",
-    "footer": "All rights reserved."
+    "footer": "All rights reserved.",
+    "ny_title": "Time left until New Year",
+    "ny_date": "January 1, 00:00",
+    "ny_days": "days",
+    "ny_hours": "hours",
+    "ny_mins": "minutes",
+    "ny_secs": "seconds"
   },
   "de": {
     "logo_apps": "Apps",
@@ -30,7 +42,13 @@
     "back": "Zurück",
     "social": "Soziale Netzwerke",
     "social_title": "Soziale Netzwerke",
-    "footer": "Alle Rechte vorbehalten."
+    "footer": "Alle Rechte vorbehalten.",
+    "ny_title": "Zeit bis Neujahr",
+    "ny_date": "1. Januar, 00:00",
+    "ny_days": "Tage",
+    "ny_hours": "Stunden",
+    "ny_mins": "Minuten",
+    "ny_secs": "Sekunden"
   },
   "es": {
     "logo_apps": "Apps",
@@ -41,7 +59,13 @@
     "back": "Atrás",
     "social": "Redes sociales",
     "social_title": "Redes sociales",
-    "footer": "Todos los derechos reservados."
+    "footer": "Todos los derechos reservados.",
+    "ny_title": "Falta para Año Nuevo",
+    "ny_date": "1 de enero, 00:00",
+    "ny_days": "días",
+    "ny_hours": "horas",
+    "ny_mins": "minutos",
+    "ny_secs": "segundos"
   },
   "fr": {
     "logo_apps": "Apps",
@@ -52,7 +76,13 @@
     "back": "Retour",
     "social": "Réseaux sociaux",
     "social_title": "Réseaux sociaux",
-    "footer": "Tous droits réservés."
+    "footer": "Tous droits réservés.",
+    "ny_title": "Temps avant le Nouvel An",
+    "ny_date": "1 janvier, 00:00",
+    "ny_days": "jours",
+    "ny_hours": "heures",
+    "ny_mins": "minutes",
+    "ny_secs": "secondes"
   },
   "it": {
     "logo_apps": "Apps",
@@ -63,7 +93,13 @@
     "back": "Indietro",
     "social": "Social",
     "social_title": "Social",
-    "footer": "Tutti i diritti riservati."
+    "footer": "Tutti i diritti riservati.",
+    "ny_title": "Tempo al Capodanno",
+    "ny_date": "1 gennaio, 00:00",
+    "ny_days": "giorni",
+    "ny_hours": "ore",
+    "ny_mins": "minuti",
+    "ny_secs": "secondi"
   },
   "pt": {
     "logo_apps": "Apps",
@@ -74,7 +110,13 @@
     "back": "Voltar",
     "social": "Redes sociais",
     "social_title": "Redes sociais",
-    "footer": "Todos os direitos reservados."
+    "footer": "Todos os direitos reservados.",
+    "ny_title": "Falta para o Ano Novo",
+    "ny_date": "1 de janeiro, 00:00",
+    "ny_days": "dias",
+    "ny_hours": "horas",
+    "ny_mins": "minutos",
+    "ny_secs": "segundos"
   },
   "zh": {
     "logo_apps": "Apps",
@@ -85,7 +127,13 @@
     "back": "返回",
     "social": "社交网络",
     "social_title": "社交网络",
-    "footer": "版权所有。"
+    "footer": "版权所有。",
+    "ny_title": "距离新年还有",
+    "ny_date": "1月1日 00:00",
+    "ny_days": "天",
+    "ny_hours": "小时",
+    "ny_mins": "分钟",
+    "ny_secs": "秒"
   },
   "ja": {
     "logo_apps": "Apps",
@@ -96,7 +144,13 @@
     "back": "戻る",
     "social": "ソーシャル",
     "social_title": "ソーシャル",
-    "footer": "無断転載を禁じます。"
+    "footer": "無断転載を禁じます。",
+    "ny_title": "新年まであと",
+    "ny_date": "1月1日 00:00",
+    "ny_days": "日",
+    "ny_hours": "時間",
+    "ny_mins": "分",
+    "ny_secs": "秒"
   },
   "ko": {
     "logo_apps": "Apps",
@@ -107,7 +161,13 @@
     "back": "뒤로",
     "social": "소셜",
     "social_title": "소셜",
-    "footer": "모든 권리 보유."
+    "footer": "모든 권리 보유.",
+    "ny_title": "새해까지 남은 시간",
+    "ny_date": "1월 1일 00:00",
+    "ny_days": "일",
+    "ny_hours": "시간",
+    "ny_mins": "분",
+    "ny_secs": "초"
   },
   "kp": {
     "logo_apps": "Apps",
@@ -118,7 +178,13 @@
     "back": "돌아가기",
     "social": "소셜 네트워크",
     "social_title": "소셜 네트워크",
-    "footer": "모든 권리 보유."
+    "footer": "모든 권리 보유.",
+    "ny_title": "새해까지 남은 시간",
+    "ny_date": "1월 1일 00:00",
+    "ny_days": "일",
+    "ny_hours": "시간",
+    "ny_mins": "분",
+    "ny_secs": "초"
   },
   "uk": {
     "logo_apps": "Apps",
@@ -129,6 +195,12 @@
     "back": "Назад",
     "social": "Соцмережі",
     "social_title": "Соцмережі",
-    "footer": "Усі права захищені."
+    "footer": "Усі права захищені.",
+    "ny_title": "До Нового року залишилось",
+    "ny_date": "1 січня, 00:00",
+    "ny_days": "днів",
+    "ny_hours": "годин",
+    "ny_mins": "хвилин",
+    "ny_secs": "секунд"
   }
 }
